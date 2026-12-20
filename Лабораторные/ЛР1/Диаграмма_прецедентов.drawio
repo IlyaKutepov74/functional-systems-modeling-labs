@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-16T10:00:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="lab1-usecases" name="Диаграмма прецедентов">
+    <mxGraphModel dx="1280" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="Автоматизированная система подготовки и контроля уведомлений о прибытии иностранных граждан" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=top;spacingTop=12;strokeColor=#667085;strokeWidth=2;fillColor=none;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="70" width="820" height="610" as="geometry" />
+        </mxCell>
+        <mxCell id="actor" value="Принимающая сторона" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="70" y="285" width="150" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="uc1" value="Ведение сведений об иностранном гражданине" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#344054;strokeWidth=2;fontSize=14;" vertex="1" parent="sys">
+          <mxGeometry x="65" y="95" width="300" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="uc2" value="Оформление уведомления о прибытии" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#344054;strokeWidth=2;fontSize=14;" vertex="1" parent="sys">
+          <mxGeometry x="455" y="95" width="300" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="uc3" value="Фиксация подачи уведомления" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#344054;strokeWidth=2;fontSize=14;" vertex="1" parent="sys">
+          <mxGeometry x="65" y="365" width="300" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="uc4" value="Контроль сроков и статуса постановки на учёт" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#344054;strokeWidth=2;fontSize=14;" vertex="1" parent="sys">
+          <mxGeometry x="455" y="365" width="300" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#475467;" edge="1" parent="1" source="actor" target="uc1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#475467;" edge="1" parent="1" source="actor" target="uc2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#475467;" edge="1" parent="1" source="actor" target="uc3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#475467;" edge="1" parent="1" source="actor" target="uc4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Примечание: передача уведомления в МВД выполняется принимающей стороной через доступный официальный канал вне границ моделируемой системы. В системе фиксируются сведения о подаче и её результате." style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff7e6;strokeColor=#d6a64f;fontSize=12;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="300" y="705" width="790" height="82" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

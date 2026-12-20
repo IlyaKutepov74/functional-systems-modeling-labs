@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-16T11:00:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="Модель предметной области" name="Модель предметной области">
+    <mxGraphModel dx="1600" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="citizen" value="Иностранный гражданин&#10;ФИО; дата рождения; гражданство" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#344054;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="230" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="doc" value="Документ личности&#10;тип; номер; срок действия" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#344054;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="320" y="35" width="230" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="host" value="Принимающая сторона&#10;наименование; адрес; контакт" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#344054;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="230" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="arrival" value="Прибытие&#10;дата; цель пребывания" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#344054;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="260" width="230" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="place" value="Место пребывания&#10;адрес; тип помещения" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#344054;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="660" y="200" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="notice" value="Уведомление&#10;дата подготовки; контрольный срок; статус" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#344054;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="980" y="230" width="250" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" value="Правило срока&#10;категория; количество дней; основание отсчёта" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#344054;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="660" y="430" width="230" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="submission" value="Подача уведомления&#10;дата; способ; реквизиты; статус" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#344054;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="90" width="230" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="confirm" value="Подтверждение учёта&#10;дата; номер документа" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#344054;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="300" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="history" value="История статуса&#10;дата; предыдущий и новый статус" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#344054;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="500" width="230" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="предъявляет 1 — 1..*" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="citizen" target="doc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="имеет 1 — 0..*" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="citizen" target="arrival">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="принимает 1 — 0..*" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="host" target="arrival">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="происходит по адресу 1 — 1" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="arrival" target="place">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="основание 1 — 0..1" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="arrival" target="notice">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="используется 1 — 0..*" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="rule" target="notice">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="имеет 1 — 0..*" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="notice" target="submission">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="результат 1 — 0..1" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="notice" target="confirm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="история 1 — 0..*" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="notice" target="history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

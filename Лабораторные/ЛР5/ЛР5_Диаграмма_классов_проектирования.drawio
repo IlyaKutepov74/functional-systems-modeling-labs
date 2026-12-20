@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-16T11:00:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="Диаграмма классов проектирования" name="Диаграмма классов проектирования">
+    <mxGraphModel dx="1950" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1950" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cc" value="КарточкаГражданинаController&lt;br&gt;+ создатьКарточку(данные)&lt;br&gt;+ обновитьКарточку(id, данные)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#EAF2FF;strokeColor=#344054;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="300" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="nc" value="УведомлениеController&lt;br&gt;+ подготовитьУведомление(...)&lt;br&gt;+ зафиксироватьПодачу(...)&lt;br&gt;+ получитьСтатусы(фильтр)&lt;br&gt;+ записатьРезультат(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#EAF2FF;strokeColor=#344054;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="40" width="430" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="cit" value="ИностранныйГражданин&lt;br&gt;- ФИО: строка&lt;br&gt;- датаРождения: дата&lt;br&gt;- гражданство: строка&lt;br&gt;+ проверитьПолнотуДанных()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#FFFFFF;strokeColor=#344054;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="250" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="doc" value="ДокументЛичности&lt;br&gt;- тип: строка&lt;br&gt;- номер: строка&lt;br&gt;- срокДействия: дата" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#FFFFFF;strokeColor=#344054;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="250" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="host" value="ПринимающаяСторона&lt;br&gt;- наименование: строка&lt;br&gt;- адрес: строка&lt;br&gt;- контакт: строка" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#FFFFFF;strokeColor=#344054;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="500" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="arr" value="Прибытие&lt;br&gt;- датаПрибытия: дата&lt;br&gt;+ создатьУведомление(правило)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#FFFFFF;strokeColor=#344054;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="500" width="300" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="place" value="МестоПребывания&lt;br&gt;- адрес: строка&lt;br&gt;- типПомещения: строка" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#FFFFFF;strokeColor=#344054;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="790" y="500" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" value="ПравилоСрока&lt;br&gt;- категория: строка&lt;br&gt;- количествоДней: целое&lt;br&gt;+ рассчитатьСрок(дата): дата" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#FFFFFF;strokeColor=#344054;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="790" y="250" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="notice" value="Уведомление&lt;br&gt;- датаПодготовки: дата&lt;br&gt;- контрольныйСрок: дата&lt;br&gt;- статус: Статус&lt;br&gt;+ проверитьГотовность()&lt;br&gt;+ добавитьПодачу(данные)&lt;br&gt;+ изменитьСтатус(статус)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#FFFFFF;strokeColor=#344054;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="450" width="330" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="ПодачаУведомления&lt;br&gt;- датаПодачи: дата&lt;br&gt;- способ: СпособПодачи&lt;br&gt;- реквизиты: строка" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#FFFFFF;strokeColor=#344054;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="250" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="conf" value="ПодтверждениеУчёта&lt;br&gt;- датаПолучения: дата&lt;br&gt;- номерДокумента: строка" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#FFFFFF;strokeColor=#344054;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="470" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="hist" value="ИсторияСтатуса&lt;br&gt;- датаИзменения: дата/время&lt;br&gt;- предыдущийСтатус: строка&lt;br&gt;- новыйСтатус: строка&lt;br&gt;+ зарегистрироватьИзменение()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#FFFFFF;strokeColor=#344054;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="650" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="создаёт / изменяет" style="dashed=1;endArrow=open;html=1;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="cc" target="cit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="координирует" style="dashed=1;endArrow=open;html=1;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="nc" target="arr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="управляет" style="dashed=1;endArrow=open;html=1;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="nc" target="notice">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="запрашивает расчёт" style="dashed=1;endArrow=open;html=1;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="nc" target="rule">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="предъявляет 1..*" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="cit" target="doc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="имеет 0..*" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="cit" target="arr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="принимает 0..*" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="host" target="arr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="место 1" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="arr" target="place">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="создаёт 0..1" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="arr" target="notice">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="правило 1" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="rule" target="notice">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="содержит 0..*" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="notice" target="sub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="результат 0..1" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="notice" target="conf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="история 0..*" style="endArrow=none;html=1;rounded=0;strokeColor=#475467;fontSize=10;" edge="1" parent="1" source="notice" target="hist">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

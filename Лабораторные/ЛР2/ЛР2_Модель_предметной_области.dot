@@ -1,0 +1,30 @@
+
+digraph Model {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.6", ranksep="0.85", splines=polyline, fontname="DejaVu Sans", fontsize=18, label="Модель предметной области", labelloc=t];
+ node [shape=record, fontname="DejaVu Sans", fontsize=10.5, color="#344054", penwidth=1.4, style="filled", fillcolor="#FFFFFF", margin="0.10,0.07"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#475467", penwidth=1.15, dir=none];
+ Citizen [label="{Иностранный гражданин|ФИО: строка\lДата рождения: дата\lГражданство: строка\l}"];
+ Doc [label="{Документ, удостоверяющий личность|Тип: строка\lНомер: строка\lСрок действия: дата\l}"];
+ Host [label="{Принимающая сторона|Наименование / ФИО: строка\lАдрес: строка\lКонтакт: строка\l}"];
+ Arrival [label="{Прибытие|Дата прибытия: дата\lЦель пребывания: строка\l}"];
+ Place [label="{Место пребывания|Адрес: строка\lТип помещения: строка\l}"];
+ Notice [label="{Уведомление о прибытии|Дата подготовки: дата\lКонтрольный срок: дата\lСтатус: строка\l}"];
+ Rule [label="{Правило срока|Категория гражданства: строка\lПродолжительность: целое\lОснование отсчёта: строка\l}"];
+ Submission [label="{Подача уведомления|Дата подачи: дата\lСпособ подачи: строка\lРеквизиты подтверждения: строка\lСтатус подачи: строка\l}"];
+ Confirm [label="{Подтверждение постановки на учёт|Дата получения: дата\lНомер документа: строка\l}"];
+ History [label="{История статуса|Дата изменения: дата/время\lПредыдущий статус: строка\lНовый статус: строка\l}"];
+ Citizen -> Doc [label="предъявляет\n1 — 1..*"];
+ Citizen -> Arrival [label="имеет\n1 — 0..*"];
+ Host -> Arrival [label="принимает\n1 — 0..*"];
+ Arrival -> Place [label="происходит по адресу\n1 — 1"];
+ Arrival -> Notice [label="является основанием\n1 — 0..1"];
+ Rule -> Notice [label="применяется при расчёте\n1 — 0..*"];
+ Notice -> Submission [label="имеет записи\n1 — 0..*"];
+ Notice -> Confirm [label="завершается результатом\n1 — 0..1"];
+ Notice -> History [label="имеет историю\n1 — 0..*"];
+ {rank=same; Citizen; Host;}
+ {rank=same; Arrival; Doc;}
+ {rank=same; Place; Rule;}
+ {rank=same; Notice;}
+ {rank=same; Submission; Confirm; History;}
+}

@@ -1,0 +1,36 @@
+
+digraph Design {
+ graph [rankdir=TB, bgcolor="white", pad="0.28", nodesep="0.35", ranksep="0.72", splines=polyline, fontname="DejaVu Sans", fontsize=18, label="Диаграмма классов проектирования", labelloc=t];
+ node [shape=record, fontname="DejaVu Sans", fontsize=9.3, color="#344054", penwidth=1.35, style="filled", fillcolor="white", margin="0.08,0.05"];
+ edge [fontname="DejaVu Sans", fontsize=8.5, color="#475467", penwidth=1.05, arrowsize=0.7];
+ CardCtrl [label="{КарточкаГражданинаController| |+ создатьКарточку(данные)\l+ обновитьКарточку(id, данные)\l}", fillcolor="#EAF2FF"];
+ NoticeCtrl [label="{УведомлениеController| |+ подготовитьУведомление(...)\l+ зафиксироватьПодачу(...)\l+ получитьСтатусы(фильтр)\l+ записатьРезультат(...)\l}", fillcolor="#EAF2FF"];
+ Citizen [label="{ИностранныйГражданин|- ФИО: строка\l- датаРождения: дата\l- гражданство: строка\l+ проверитьПолнотуДанных()\l}"];
+ IDDoc [label="{ДокументЛичности|- тип: строка\l- номер: строка\l- срокДействия: дата\l}"];
+ Host [label="{ПринимающаяСторона|- наименование: строка\l- адрес: строка\l- контакт: строка\l}"];
+ Arrival [label="{Прибытие|- датаПрибытия: дата\l+ создатьУведомление(правило): Уведомление\l}"];
+ Place [label="{МестоПребывания|- адрес: строка\l- типПомещения: строка\l}"];
+ Rule [label="{ПравилоСрока|- категория: строка\l- количествоДней: целое\l- основаниеОтсчёта: строка\l+ рассчитатьСрок(дата): дата\l}"];
+ Notice [label="{Уведомление|- датаПодготовки: дата\l- контрольныйСрок: дата\l- статус: Статус\l+ проверитьГотовность()\l+ получитьТекущийСтатус()\l+ добавитьПодачу(данные)\l+ добавитьПодтверждение(данные)\l+ изменитьСтатус(статус)\l}"];
+ Submission [label="{ПодачаУведомления|- датаПодачи: дата\l- способ: СпособПодачи\l- реквизиты: строка\l- статусПодачи: строка\l}"];
+ Confirm [label="{ПодтверждениеУчёта|- датаПолучения: дата\l- номерДокумента: строка\l}"];
+ History [label="{ИсторияСтатуса|- датаИзменения: дата/время\l- предыдущийСтатус: строка\l- новыйСтатус: строка\l+ зарегистрироватьИзменение()\l}"];
+ CardCtrl -> Citizen [label="создаёт / изменяет", style=dashed, arrowhead=vee];
+ NoticeCtrl -> Arrival [label="координирует", style=dashed, arrowhead=vee];
+ NoticeCtrl -> Notice [label="управляет", style=dashed, arrowhead=vee];
+ NoticeCtrl -> Rule [label="запрашивает расчёт", style=dashed, arrowhead=vee];
+ Citizen -> IDDoc [label="предъявляет 1..*", arrowhead=none, dir=none];
+ Citizen -> Arrival [label="имеет 0..*", arrowhead=none, dir=none];
+ Host -> Arrival [label="принимает 0..*", arrowhead=none, dir=none];
+ Arrival -> Place [label="место 1", arrowhead=none, dir=none];
+ Arrival -> Notice [label="создаёт 0..1", arrowhead=none, dir=none];
+ Rule -> Notice [label="правило 1", arrowhead=none, dir=none];
+ Notice -> Submission [label="содержит 0..*", arrowhead=none, dir=none];
+ Notice -> Confirm [label="результат 0..1", arrowhead=none, dir=none];
+ Notice -> History [label="история 0..*", arrowhead=none, dir=none];
+ {rank=same; CardCtrl; NoticeCtrl;}
+ {rank=same; Citizen; Host;}
+ {rank=same; IDDoc; Arrival; Rule;}
+ {rank=same; Place; Notice;}
+ {rank=same; Submission; Confirm; History;}
+}

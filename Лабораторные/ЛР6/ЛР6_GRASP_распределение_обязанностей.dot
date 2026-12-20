@@ -1,0 +1,30 @@
+
+digraph GRASP {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.7", splines=polyline, fontname="DejaVu Sans", fontsize=18, label="Распределение обязанностей по GRASP", labelloc=t];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#344054", penwidth=1.3, fillcolor="white", margin="0.12,0.08"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#475467", penwidth=1.15, arrowsize=0.7];
+ Actor [label="Принимающая сторона", fillcolor="#F2F4F7"];
+ Card [label="КарточкаГражданинаController\nController: принимает запросы по карточке", fillcolor="#EAF2FF"];
+ NC [label="УведомлениеController\nController: координирует функции уведомления", fillcolor="#EAF2FF"];
+ Arrival [label="Прибытие\nCreator: создаёт Уведомление", fillcolor="#ECFDF3"];
+ Rule [label="ПравилоСрока\nInformation Expert: рассчитывает контрольную дату", fillcolor="#ECFDF3"];
+ Notice [label="Уведомление\nExpert: знает свой статус\nCreator: создаёт записи подачи, подтверждения и истории", fillcolor="#ECFDF3"];
+ Submission [label="ПодачаУведомления\nхранит дату, способ и реквизиты подачи", fillcolor="#F9FAFB"];
+ Citizen [label="ИностранныйГражданин\nExpert: проверяет полноту собственных сведений", fillcolor="#ECFDF3"];
+ History [label="ИсторияСтатуса\nфиксирует изменения состояния", fillcolor="#F9FAFB"];
+ Cohesion [label="High Cohesion\nкарточки и уведомления разделены по контроллерам;\nкаждый класс выполняет связанный набор задач", shape=note, fillcolor="#FFF7E6"];
+ Coupling [label="Low Coupling\nконтроллеры обращаются к объектам,\nкоторые владеют нужными данными", shape=note, fillcolor="#FFF7E6"];
+ Actor -> Card [label="события UC-01"];
+ Actor -> NC [label="события UC-02..04"];
+ Card -> Citizen [label="создание / изменение"];
+ NC -> Arrival [label="подготовка"];
+ Arrival -> Rule [label="получить срок"];
+ Arrival -> Notice [label="создать экземпляр"];
+ NC -> Notice [label="подача / статус"];
+ Notice -> Submission [label="создать запись"];
+ Notice -> History [label="зафиксировать статус"];
+ Card -> Cohesion [style=dashed, arrowhead=none];
+ NC -> Cohesion [style=dashed, arrowhead=none];
+ NC -> Coupling [style=dashed, arrowhead=none];
+ Rule -> Coupling [style=dashed, arrowhead=none];
+}
